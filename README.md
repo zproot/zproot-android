@@ -138,7 +138,7 @@ zproot-android/
 
 Android enforces restrictions on app processes that a `ptrace` tracer must work around:
 
-- ***W^X (Write-XOR-Execute)***: prevents executing files in app-writable directories. The tracer and loader live in `nativeLibraryDir` and are named lib*.so.
+- ***W^X (Write-XOR-Execute)***: prevents executing files in app-writable directories. The tracer and loader live in `nativeLibraryDir` and are named `lib*.so`.
 - ***SELinux***: blocks certain filesystem operations. The app touches nothing outside its own `filesDir`.
 - ***Zygote seccomp***: blocks 18+ `syscalls` via `BPF` filter. The tracer catches `SIGSYS` and returns `-ENOSYS` so callers fall back to older `syscall` variants.
 - ***Phantom Process Killer (Android 12+)***: kills forked children that consume too much CPU in the background. A foreground service with a persistent notification is the only non-root mitigation.
@@ -160,11 +160,11 @@ Installing a distro extracts a tarball into that directory. Removing a distro is
 | armeabi-v7a | no | no | not started |
 | x86 | no | no | not started |
 
-32-bit targets need separate register `structs`, `syscall` tables, and `_start` assembly. See [docs/architecture/architecture.md](https://github.com/zproot/zproot-android/blob/main/docs/architecture/architecture.md) in the tracer repository.
+32-bit targets need separate register `structs`, `syscall` tables, and `_start` assembly. See [docs/architecture/architecture.md](docs/architecture/architecture.md) in the tracer repository.
 
 ## License
 
-[MIT](https://github.com/zproot/zproot-android/blob/main/LICENSE)
+[MIT](LICENSE)
 
 ## Note
 
